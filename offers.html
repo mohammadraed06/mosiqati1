@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسيقاتي | عروض حصرية وباقات التوفير الموسيقية</title>
+    <meta name="description" content="عروض وخصومات حصرية لمتجر موسيقاتي في الأردن. باقات توفير خاصة بالعود، الجيتار، وأجهزة تسجيل الاستوديو بأسعار مخفضة لفترة محدودة.">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dark Mode & Language Switcher -->
+    <style>
+        /* ===== DARK MODE ===== */
+        body.dark-mode {
+            background-color: #0f0f0f !important;
+            color: #e8e0d5 !important;
+        }
+        body.dark-mode header {
+            background: rgba(15,15,15,0.97) !important;
+            border-bottom: 1px solid #2a2a2a !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.6) !important;
+        }
+        body.dark-mode .nav-link { color: #d4c8b8 !important; }
+        body.dark-mode .nav-link:hover,
+        body.dark-mode .nav-link.active { color: #c9a96e !important; }
+        body.dark-mode section { background: #0f0f0f !important; }
+        body.dark-mode .feature-card, body.dark-mode .offer-card,
+        body.dark-mode .product-card, body.dark-mode .team-member,
+        body.dark-mode .gift-customizer, body.dark-mode .contact-form-side,
+        body.dark-mode .contact-info-side, body.dark-mode .filter-sidebar,
+        body.dark-mode .info-box {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+        }
+        body.dark-mode .promo-banner {
+            background: linear-gradient(135deg, #1a1a1a, #242424) !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode footer {
+            background: #0a0a0a !important;
+            border-top: 1px solid #2a2a2a !important;
+        }
+        body.dark-mode .cart-drawer { background: #1a1a1a !important; }
+        body.dark-mode .cart-header {
+            background: #141414 !important;
+            border-bottom-color: #2e2e2e !important;
+        }
+        body.dark-mode .cart-footer {
+            background: #141414 !important;
+            border-top-color: #2e2e2e !important;
+        }
+        body.dark-mode .modal-content {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode p, body.dark-mode .feature-desc,
+        body.dark-mode .section-desc, body.dark-mode .offer-desc,
+        body.dark-mode .member-bio { color: #b0a898 !important; }
+        body.dark-mode .section-title, body.dark-mode h3,
+        body.dark-mode h4 { color: #e8e0d5 !important; }
+        body.dark-mode .footer-links a { color: #b0a898 !important; }
+        body.dark-mode .footer-links a:hover { color: #c9a96e !important; }
+        body.dark-mode .copyright-text {
+            color: #666 !important;
+            border-top-color: #2a2a2a !important;
+        }
+        body.dark-mode input, body.dark-mode textarea, body.dark-mode select {
+            background: #252525 !important;
+            color: #e8e0d5 !important;
+            border-color: #3a3a3a !important;
+        }
+        body.dark-mode .about-text p { color: #b0a898 !important; }
+        body.dark-mode .about-text h3 { color: #e8e0d5 !important; }
+        body.dark-mode .offers-countdown {
+            background: linear-gradient(135deg, #1a1a1a, #111) !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode .timer-box { background: #222 !important; }
+        body.dark-mode .shop-toolbar, body.dark-mode .search-box input,
+        body.dark-mode .sort-select select { background: #1a1a1a !important; border-color: #2e2e2e !important; color: #e8e0d5 !important; }
+        body.dark-mode .wooden-section { background: #0f0f0f !important; }
+
+        /* ===== FLOATING CONTROLS ===== */
+        #floating-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            z-index: 9999;
+        }
+        #dark-mode-toggle {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, #c9a96e, #a07840);
+            border: none; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.2rem; color: #fff;
+            box-shadow: 0 4px 15px rgba(201,169,110,0.4);
+            transition: all 0.3s ease;
+        }
+        #dark-mode-toggle:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(201,169,110,0.6); }
+        body.dark-mode #dark-mode-toggle {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 1px solid #c9a96e;
+        }
+        #lang-switcher { position: relative; }
+        #lang-toggle-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #c9a96e; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.3rem; color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s ease;
+        }
+        #lang-toggle-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(201,169,110,0.4); }
+        body.dark-mode #lang-toggle-btn { background: linear-gradient(135deg, #1a1a1a, #0f0f0f); }
+        #lang-dropdown {
+            position: absolute; bottom: 60px; left: 0;
+            background: #fff; border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden; min-width: 170px;
+            display: none; flex-direction: column; border: 1px solid #e8e0d5;
+        }
+        #lang-dropdown.open { display: flex; }
+        body.dark-mode #lang-dropdown { background: #1e1e1e; border-color: #2e2e2e; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .lang-option {
+            padding: 11px 18px; cursor: pointer; font-size: 0.92rem; color: #333;
+            display: flex; align-items: center; gap: 10px; transition: background 0.2s;
+            border: none; background: transparent; width: 100%; text-align: right;
+        }
+        .lang-option:hover { background: rgba(201,169,110,0.12); }
+        .lang-option.active { background: rgba(201,169,110,0.2); color: #a07840; font-weight: 600; }
+        body.dark-mode .lang-option { color: #d4c8b8; }
+        body.dark-mode .lang-option:hover { background: rgba(201,169,110,0.1); }
+        body.dark-mode .lang-option.active { color: #c9a96e; }
+        .lang-flag { font-size: 1.2rem; }
+    </style>
+
+</head>
+<body>
+
+    <!-- زر الدارك مود + قائمة اللغات -->
+    <div id="floating-controls">
+        <button id="dark-mode-toggle" title="تبديل الوضع الليلي">
+            <i class="fas fa-moon" id="dark-icon"></i>
+        </button>
+        <div id="lang-switcher">
+            <button id="lang-toggle-btn" title="تغيير اللغة">🌐</button>
+            <div id="lang-dropdown">
+                <button class="lang-option active" data-lang="ar"><span class="lang-flag">🇯🇴</span> عربي (الأردن)</button>
+                <button class="lang-option" data-lang="en"><span class="lang-flag">🇺🇸</span> English</button>
+                <button class="lang-option" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</button>
+                <button class="lang-option" data-lang="ku"><span class="lang-flag">🏳️</span> کوردی</button>
+                <button class="lang-option" data-lang="tr"><span class="lang-flag">🇹🇷</span> Türkçe</button>
+                <button class="lang-option" data-lang="zh"><span class="lang-flag">🇨🇳</span> 中文</button>
+                <button class="lang-option" data-lang="hi"><span class="lang-flag">🇮🇳</span> हिन्दी</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- الهيدر ونظام التنقل -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="main-logo">
+                <i class="fas fa-music"></i>
+                <span>موسيقاتي</span>
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="index.html" class="nav-link" id="nav-home">الرئيسية</a>
+                <a href="shop.html" class="nav-link" id="nav-shop">المتجر</a>
+                <a href="gifts.html" class="nav-link" id="nav-gifts">الهدايا</a>
+                <a href="offers.html" class="nav-link active" id="nav-offers">العروض الخاصة</a>
+                <a href="about.html" class="nav-link" id="nav-about">من نحن</a>
+                <a href="contact.html" class="nav-link" id="nav-contact">تواصل معنا</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="cart-icon-btn" id="cart-toggle-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <i class="fas fa-bars mobile-menu-toggle" id="mobile-toggle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- سلة التسوق الجانبية (Cart Drawer) -->
+    <div class="cart-drawer" id="cart-sidebar">
+        <div class="cart-header">
+            <span class="cart-title"><i class="fas fa-shopping-cart"></i> سلة مشترياتك</span>
+            <i class="fas fa-times close-cart-btn" id="close-cart"></i>
+        </div>
+        <div class="cart-items-list" id="cart-items">
+            <!-- سيتم توليد العناصر هنا ديناميكياً بواسطة جافا سكريبت -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>المجموع الكلي:</span>
+                <span class="cart-total-price" id="cart-total">0.00 د.أ</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="btn-checkout">تأكيد الطلب والشراء</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-bg-overlay"></div>
+
+    <!-- نافذة منبثقة لتفاصيل المنتج (Product Modal) -->
+    <div class="modal" id="product-detail-modal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal-btn"></i>
+            <div class="modal-img-side">
+                <img src="" alt="">
+            </div>
+            <div class="modal-info-side">
+                <span class="product-category">تصنيف</span>
+                <h2 class="modal-title">اسم المنتج</h2>
+                <div class="product-rating" style="margin-bottom: 15px;">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="modal-desc">وصف المنتج المفصل سيظهر هنا لتوضيح الخامات وجودة الصوت والاستخدام.</p>
+                <div class="modal-footer">
+                    <div class="product-price">0.00 د.أ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- هيدر الصفحة الرئيسي -->
+    <section style="padding: 120px 20px 20px 20px;">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 20px;">
+                <span class="section-subtitle">العروض المحدودة والخصومات الحصرية</span>
+                <h2 class="section-title">باقات ومفاجآت موسيقاتي</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- العداد التنازلي التفاعلي والعروض -->
+    <section style="padding: 20px 20px 60px 20px;">
+        <div class="container">
+            
+            <!-- العداد التنازلي -->
+            <div class="offers-countdown">
+                <div class="countdown-title">
+                    <i class="fas fa-hourglass-half" style="animation: pulse 1.5s infinite; color: var(--accent); margin-left: 10px;"></i>
+                    تنتهي هذه العروض الحصرية خلال:
+                </div>
+                <div class="timer-container">
+                    <div class="timer-box">
+                        <span class="timer-num" id="countdown-days">00</span>
+                        <span class="timer-unit">يوم</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="timer-num" id="countdown-hours">00</span>
+                        <span class="timer-unit">ساعة</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="timer-num" id="countdown-mins">00</span>
+                        <span class="timer-unit">دقيقة</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="timer-num" id="countdown-secs">00</span>
+                        <span class="timer-unit">ثانية</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة العروض والباقات -->
+            <div class="offers-grid">
+                
+                <!-- باقة 1 -->
+                <div class="offer-card">
+                    <div class="offer-img">
+                        <img src="https://images.unsplash.com/photo-1615403218520-213c38670b39?auto=format&fit=crop&q=80&w=600" alt="باقة العود الشرقي">
+                    </div>
+                    <div class="offer-info">
+                        <span class="product-category" style="color: var(--accent); font-weight: 700;">باقة التوفير الشرقية</span>
+                        <h3 class="offer-title">باقة العود الشامي الاحترافي المتكاملة</h3>
+                        <p class="offer-desc">
+                            احصل على عود شامي فاخر مصنوع يدوياً من خشب الجوز، مع حقيبة جلدية مبطنة سميكة ومقاومة للماء، طقم أوتار ألمانية إضافية، و 5 ريش عزف ملونة، بالإضافة إلى ريشة عاجية نادرة مجاناً.
+                        </p>
+                        <div class="offer-price-row">
+                            <div class="offer-price">310 د.أ <span>430 د.أ</span></div>
+                            <button class="btn btn-primary" onclick="addToCart('bundle-1', 'باقة العود الشامي الاحترافي المتكاملة', '310', 'https://images.unsplash.com/photo-1615403218520-213c38670b39?auto=format&fit=crop&q=80&w=600')">
+                                <i class="fas fa-cart-plus"></i> شراء الباقة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- باقة 2 -->
+                <div class="offer-card">
+                    <div class="offer-img">
+                        <img src="https://images.pexels.com/photos/3394658/pexels-photo-3394658.jpeg?auto=compress&cs=tinysrgb&w=600" alt="باقة الاستوديو">
+                    </div>
+                    <div class="offer-info">
+                        <span class="product-category" style="color: var(--accent); font-weight: 700;">باقة تسجيل استوديو منزلي</span>
+                        <h3 class="offer-title">باقة فوكس رايت سولو وتجهيز الاستوديو</h3>
+                        <p class="offer-desc">
+                            ابدأ تسجيل أغانيك الآن! باقة مكونة من كرت صوت Focusrite Solo Scarlett الجيل الثالث، ميكروفون كوندنسر عالي الحساسية، سماعات استوديو مغلقة، وقاعدة مايك للرأس مع فلتر الهواء (Pop filter) مجاناً.
+                        </p>
+                        <div class="offer-price-row">
+                            <div class="offer-price">195 د.أ <span>250 د.أ</span></div>
+                            <button class="btn btn-primary" onclick="addToCart('bundle-2', 'باقة فوكس رايت لتسجيل الاستوديو', '195', 'https://images.pexels.com/photos/3394658/pexels-photo-3394658.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                <i class="fas fa-cart-plus"></i> شراء الباقة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- باقة 3 -->
+                <div class="offer-card">
+                    <div class="offer-img">
+                        <img src="https://images.pexels.com/photos/1010519/pexels-photo-1010519.jpeg?auto=compress&cs=tinysrgb&w=600" alt="باقة الجيتار">
+                    </div>
+                    <div class="offer-info">
+                        <span class="product-category" style="color: var(--accent); font-weight: 700;">باقة العزف الغربي</span>
+                        <h3 class="offer-title">باقة جيتار ياماها C40 كلاسيك للطلاب</h3>
+                        <p class="offer-desc">
+                            الباقة المعتمدة في معاهد الموسيقى بالأردن! جيتار ياماها C40 كلاسيكي أصلي، حقيبة حماية قماشية مبطنة، طقم أوتار جيتار نايلون إضافي، وجهاز ضبط النغمات الرقمي (Tuner) لسهولة دوزنة الأوتار.
+                        </p>
+                        <div class="offer-price-row">
+                            <div class="offer-price">110 د.أ <span>145 د.أ</span></div>
+                            <button class="btn btn-primary" onclick="addToCart('bundle-3', 'باقة جيتار ياماها C40 كلاسيك المتكاملة', '110', 'https://images.pexels.com/photos/1010519/pexels-photo-1010519.jpeg?auto=compress&cs=tinysrgb&w=600')">
+                                <i class="fas fa-cart-plus"></i> شراء الباقة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خصومات الطلاب والمعاهد -->
+            <div class="promo-banner" style="margin-top: 60px; background: linear-gradient(135deg, rgba(229,193,88,0.1), rgba(15,12,8,0.98));">
+                <div class="promo-text-side" style="width: 100%; text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-graduation-cap" style="font-size: 3rem; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2rem;">خصم خاص للطلاب ودارسي الموسيقى في الأردن!</h3>
+                    <p style="max-width: 700px; margin: 0 auto 30px auto;">
+                        هل أنت طالب في المعهد الوطني للموسيقى أو تدرس الفنون في إحدى الجامعات الأردنية؟ احصل على خصم فوري بقيمة 10% على كافة الآلات غير المخفضة عند إبراز بطاقتك الجامعية/المدرسية في متجرنا.
+                    </p>
+                    <a href="contact.html" class="btn btn-secondary"><i class="fas fa-envelope"></i> تواصل معنا لتأكيد هويتك الطلابية</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                    <i class="fas fa-music"></i>
+                    <span>موسيقاتي</span>
+                </a>
+                <p>متجر موسيقاتي الرائد لبيع وصيانة الآلات الموسيقية والإكسسوارات في الأردن. نهدف لتمكين المواهب الفنية بأفضل الأدوات وبأسعار مناسبة للجميع.</p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="shop.html">المتجر</a></li>
+                    <li><a href="gifts.html">الهدايا</a></li>
+                    <li><a href="offers.html">العروض الخاصة</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط الدعم</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                    <li><a href="contact.html#map">موقع المتجر</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-left: 10px;"></i> شارع الرينبو، جبل عمان، الأردن</p>
+                <p style="margin-top: 10px;"><i class="fas fa-phone" style="color: var(--accent); margin-left: 10px;"></i> 962791234567+</p>
+                <p style="margin-top: 10px;"><i class="fas fa-envelope" style="color: var(--accent); margin-left: 10px;"></i> info@mosiqati.com</p>
+            </div>
+        </div>
+        <div class="copyright-text">
+            &copy; 2026 متجر موسيقاتي (MOSIQATI). جميع الحقوق محفوظة. تم التطوير لصالح الوحدة السابعة - BTEC Level 2.
+        </div>
+    </footer>
+
+    <!-- Main JS file -->
+    <script src="js/main.js"></script>
+
+    <script>
+    const translations = {
+        ar:{dir:"rtl",lang:"ar",title:"موسيقاتي | عروض حصرية وباقات التوفير الموسيقية",
+            "nav-home":"الرئيسية","nav-shop":"المتجر","nav-gifts":"الهدايا","nav-offers":"العروض الخاصة","nav-about":"من نحن","nav-contact":"تواصل معنا",
+            "logo-text":"موسيقاتي","page-sub":"العروض المحدودة والخصومات الحصرية","page-title":"باقات ومفاجآت موسيقاتي",
+            "countdown-title":"تنتهي هذه العروض الحصرية خلال:",
+            "promo-title":"خصم خاص للطلاب ودارسي الموسيقى في الأردن!",
+            "promo-desc":"هل أنت طالب في المعهد الوطني للموسيقى أو تدرس الفنون في إحدى الجامعات الأردنية؟ احصل على خصم فوري بقيمة 10% على كافة الآلات غير المخفضة عند إبراز بطاقتك الجامعية/المدرسية في متجرنا.",
+            "promo-btn":"تواصل معنا لتأكيد هويتك الطلابية",
+            "checkout":"تأكيد الطلب والشراء","cart-title":"سلة مشترياتك","cart-total":"المجموع الكلي:"},
+        en:{dir:"ltr",lang:"en",title:"MOSIQATI | Exclusive Offers & Music Bundles",
+            "nav-home":"Home","nav-shop":"Shop","nav-gifts":"Gifts","nav-offers":"Special Offers","nav-about":"About Us","nav-contact":"Contact",
+            "logo-text":"MOSIQATI","page-sub":"Limited Offers & Exclusive Discounts","page-title":"MOSIQATI Bundles & Surprises",
+            "countdown-title":"These exclusive offers end in:",
+            "promo-title":"Special Discount for Students & Music Learners in Jordan!",
+            "promo-desc":"Are you a student at the National Music Conservatory or studying arts at a Jordanian university? Get an instant 10% discount on all non-discounted instruments by showing your student ID at our store.",
+            "promo-btn":"Contact Us to Verify Your Student Status",
+            "checkout":"Confirm & Checkout","cart-title":"Your Shopping Cart","cart-total":"Total:"},
+        fr:{dir:"ltr",lang:"fr",title:"MOSIQATI | Offres Exclusives & Packs Musicaux",
+            "nav-home":"Accueil","nav-shop":"Boutique","nav-gifts":"Cadeaux","nav-offers":"Offres Spéciales","nav-about":"À Propos","nav-contact":"Contact",
+            "logo-text":"MOSIQATI","page-sub":"Offres Limitées & Réductions Exclusives","page-title":"Packs & Surprises MOSIQATI",
+            "countdown-title":"Ces offres exclusives se terminent dans:",
+            "promo-title":"Réduction Spéciale pour les Étudiants en Musique en Jordanie!",
+            "promo-desc":"Êtes-vous étudiant au Conservatoire National ou dans une université jordanienne? Obtenez une réduction immédiate de 10% sur tous les instruments non remisés avec votre carte étudiante.",
+            "promo-btn":"Contactez-nous pour Vérifier Votre Statut Étudiant",
+            "checkout":"Confirmer la Commande","cart-title":"Votre Panier","cart-total":"Total:"},
+        ku:{dir:"rtl",lang:"ku",title:"موسیقاتی | پێشکەشکراوەی تایبەت",
+            "nav-home":"سەرەکی","nav-shop":"فرۆشگا","nav-gifts":"دیاری","nav-offers":"پێشکەشکراوەکان","nav-about":"دەربارەی ئێمە","nav-contact":"پەیوەندی",
+            "logo-text":"موسیقاتی","page-sub":"پێشکەشکراوەی محدود و داشکاندنی تایبەت","page-title":"پاکێج و مەلامەرجی موسیقاتی",
+            "countdown-title":"ئەم پێشکەشکراوانە دەمێ دوای:",
+            "promo-title":"داشکاندنی تایبەت بۆ خوێندکارانی موسیقی!",
+            "promo-desc":"ئایا خوێندکاری دەزگای موسیقی یان زانکۆی هونەری دەکەیت؟ کارتی خوێندکاریت نیشان بدە و %10 داشکاندن وەربگرە.",
+            "promo-btn":"پەیوەندیمان پێوەبکە بۆ پشتڕاستکردن",
+            "checkout":"داواکاری پشتڕاست بکەوە","cart-title":"سەبەتەی کڕینت","cart-total":"کۆی گشتی:"},
+        tr:{dir:"ltr",lang:"tr",title:"MOSİQATİ | Özel Teklifler & Müzik Paketleri",
+            "nav-home":"Ana Sayfa","nav-shop":"Mağaza","nav-gifts":"Hediyeler","nav-offers":"Özel Teklifler","nav-about":"Hakkımızda","nav-contact":"İletişim",
+            "logo-text":"MOSIQATI","page-sub":"Sınırlı Teklifler & Özel İndirimler","page-title":"MOSİQATİ Paketleri & Sürprizler",
+            "countdown-title":"Bu özel teklifler sona eriyor:",
+            "promo-title":"Ürdün'deki Müzik Öğrencilerine Özel İndirim!",
+            "promo-desc":"Ulusal Müzik Konservatuvarı öğrencisi misiniz? Öğrenci kimliğinizi göstererek tüm indirimli olmayan enstrümanlarda %10 indirim kazanın.",
+            "promo-btn":"Öğrenci Durumunuzu Doğrulamak İçin İletişime Geçin",
+            "checkout":"Siparişi Onayla","cart-title":"Alışveriş Sepetiniz","cart-total":"Genel Toplam:"},
+        zh:{dir:"ltr",lang:"zh",title:"MOSIQATI | 独家优惠和音乐套装",
+            "nav-home":"首页","nav-shop":"商店","nav-gifts":"礼品","nav-offers":"特别优惠","nav-about":"关于我们","nav-contact":"联系我们",
+            "logo-text":"MOSIQATI","page-sub":"限时优惠与独家折扣","page-title":"MOSIQATI 套装与惊喜",
+            "countdown-title":"这些独家优惠将在以下时间后结束：",
+            "promo-title":"约旦音乐学生专属折扣！",
+            "promo-desc":"您是国家音乐学院的学生吗？出示学生证即可享受所有非折扣乐器的即时10%优惠。",
+            "promo-btn":"联系我们以核实您的学生身份",
+            "checkout":"确认并结账","cart-title":"您的购物车","cart-total":"总计:"},
+        hi:{dir:"ltr",lang:"hi",title:"MOSIQATI | विशेष ऑफर और संगीत बंडल",
+            "nav-home":"होम","nav-shop":"शॉप","nav-gifts":"उपहार","nav-offers":"विशेष ऑफर","nav-about":"हमारे बारे में","nav-contact":"संपर्क",
+            "logo-text":"MOSIQATI","page-sub":"सीमित ऑफर और एक्सक्लूसिव छूट","page-title":"MOSIQATI बंडल और सरप्राइज़",
+            "countdown-title":"ये एक्सक्लूसिव ऑफर समाप्त होते हैं:",
+            "promo-title":"जॉर्डन में संगीत छात्रों के लिए विशेष छूट!",
+            "promo-desc":"क्या आप राष्ट्रीय संगीत संस्थान के छात्र हैं? अपना छात्र ID दिखाएं और सभी गैर-छूट वाले वाद्ययंत्रों पर तत्काल 10% छूट पाएं।",
+            "promo-btn":"अपनी छात्र स्थिति सत्यापित करने के लिए संपर्क करें",
+            "checkout":"ऑर्डर कन्फर्म करें","cart-title":"आपकी शॉपिंग कार्ट","cart-total":"कुल:"}
+    };
+    (function(){
+        const darkBtn=document.getElementById('dark-mode-toggle');
+        const darkIcon=document.getElementById('dark-icon');
+        if(localStorage.getItem('mosiqati-theme')==='dark'){document.body.classList.add('dark-mode');darkIcon.className='fas fa-sun';}
+        darkBtn.addEventListener('click',()=>{
+            document.body.classList.toggle('dark-mode');
+            const d=document.body.classList.contains('dark-mode');
+            darkIcon.className=d?'fas fa-sun':'fas fa-moon';
+            localStorage.setItem('mosiqati-theme',d?'dark':'light');
+        });
+        const langToggle=document.getElementById('lang-toggle-btn');
+        const langDropdown=document.getElementById('lang-dropdown');
+        const langOptions=document.querySelectorAll('.lang-option');
+        langToggle.addEventListener('click',(e)=>{e.stopPropagation();langDropdown.classList.toggle('open');});
+        document.addEventListener('click',()=>langDropdown.classList.remove('open'));
+        function applyLang(lang){
+            const t=translations[lang];if(!t)return;
+            document.documentElement.setAttribute('lang',t.lang);
+            document.documentElement.setAttribute('dir',t.dir);
+            document.title=t.title;
+            ['nav-home','nav-shop','nav-gifts','nav-offers','nav-about','nav-contact'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=t[id];});
+            const logoSpan=document.querySelector('#main-logo span');if(logoSpan)logoSpan.textContent=t['logo-text'];
+            const pageSub=document.querySelector('.section-subtitle');if(pageSub)pageSub.textContent=t['page-sub'];
+            const pageTitle=document.querySelector('.section-title');if(pageTitle)pageTitle.textContent=t['page-title'];
+            const cdTitle=document.querySelector('.countdown-title');if(cdTitle)cdTitle.innerHTML='<i class="fas fa-hourglass-half" style="animation: pulse 1.5s infinite; color: var(--accent); margin-left: 10px;"></i> '+t['countdown-title'];
+            const promoH3=document.querySelector('.promo-text-side h3');if(promoH3)promoH3.textContent=t['promo-title'];
+            const promoP=document.querySelector('.promo-text-side p');if(promoP)promoP.textContent=t['promo-desc'];
+            const promoBtn=document.querySelector('.promo-text-side .btn');if(promoBtn)promoBtn.innerHTML='<i class="fas fa-envelope"></i> '+t['promo-btn'];
+            const cb=document.getElementById('btn-checkout');if(cb)cb.textContent=t['checkout'];
+            const ct=document.querySelector('.cart-title');if(ct)ct.innerHTML='<i class="fas fa-shopping-cart"></i> '+t['cart-title'];
+            const ctl=document.querySelector('.cart-total-row span:first-child');if(ctl)ctl.textContent=t['cart-total'];
+            langOptions.forEach(o=>o.classList.toggle('active',o.dataset.lang===lang));
+            localStorage.setItem('mosiqati-lang',lang);
+        }
+        langOptions.forEach(opt=>opt.addEventListener('click',()=>{applyLang(opt.dataset.lang);langDropdown.classList.remove('open');}));
+        const savedLang=localStorage.getItem('mosiqati-lang')||'ar';
+        if(savedLang!=='ar')applyLang(savedLang);
+    })();
+    </script>
+
+</body>
+</html>

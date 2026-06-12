@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسيقاتي | بطاقات الهدايا والإكسسوارات الموسيقية</title>
+    <meta name="description" content="قم بتصميم بطاقة هدية موسيقية مخصصة لأحبائك أو تسوق من مجموعتنا الفاخرة من أوتار، وريش وحقائب الآلات الفاخرة في الأردن.">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Dark Mode & Language Switcher -->
+    <style>
+        /* ===== DARK MODE ===== */
+        body.dark-mode {
+            background-color: #0f0f0f !important;
+            color: #e8e0d5 !important;
+        }
+        body.dark-mode header {
+            background: rgba(15,15,15,0.97) !important;
+            border-bottom: 1px solid #2a2a2a !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.6) !important;
+        }
+        body.dark-mode .nav-link { color: #d4c8b8 !important; }
+        body.dark-mode .nav-link:hover,
+        body.dark-mode .nav-link.active { color: #c9a96e !important; }
+        body.dark-mode section { background: #0f0f0f !important; }
+        body.dark-mode .feature-card, body.dark-mode .offer-card,
+        body.dark-mode .product-card, body.dark-mode .team-member,
+        body.dark-mode .gift-customizer, body.dark-mode .contact-form-side,
+        body.dark-mode .contact-info-side, body.dark-mode .filter-sidebar,
+        body.dark-mode .info-box {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+        }
+        body.dark-mode .promo-banner {
+            background: linear-gradient(135deg, #1a1a1a, #242424) !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode footer {
+            background: #0a0a0a !important;
+            border-top: 1px solid #2a2a2a !important;
+        }
+        body.dark-mode .cart-drawer { background: #1a1a1a !important; }
+        body.dark-mode .cart-header {
+            background: #141414 !important;
+            border-bottom-color: #2e2e2e !important;
+        }
+        body.dark-mode .cart-footer {
+            background: #141414 !important;
+            border-top-color: #2e2e2e !important;
+        }
+        body.dark-mode .modal-content {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode p, body.dark-mode .feature-desc,
+        body.dark-mode .section-desc, body.dark-mode .offer-desc,
+        body.dark-mode .member-bio { color: #b0a898 !important; }
+        body.dark-mode .section-title, body.dark-mode h3,
+        body.dark-mode h4 { color: #e8e0d5 !important; }
+        body.dark-mode .footer-links a { color: #b0a898 !important; }
+        body.dark-mode .footer-links a:hover { color: #c9a96e !important; }
+        body.dark-mode .copyright-text {
+            color: #666 !important;
+            border-top-color: #2a2a2a !important;
+        }
+        body.dark-mode input, body.dark-mode textarea, body.dark-mode select {
+            background: #252525 !important;
+            color: #e8e0d5 !important;
+            border-color: #3a3a3a !important;
+        }
+        body.dark-mode .about-text p { color: #b0a898 !important; }
+        body.dark-mode .about-text h3 { color: #e8e0d5 !important; }
+        body.dark-mode .offers-countdown {
+            background: linear-gradient(135deg, #1a1a1a, #111) !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode .timer-box { background: #222 !important; }
+        body.dark-mode .shop-toolbar, body.dark-mode .search-box input,
+        body.dark-mode .sort-select select { background: #1a1a1a !important; border-color: #2e2e2e !important; color: #e8e0d5 !important; }
+        body.dark-mode .wooden-section { background: #0f0f0f !important; }
+
+        /* ===== FLOATING CONTROLS ===== */
+        #floating-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            z-index: 9999;
+        }
+        #dark-mode-toggle {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, #c9a96e, #a07840);
+            border: none; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.2rem; color: #fff;
+            box-shadow: 0 4px 15px rgba(201,169,110,0.4);
+            transition: all 0.3s ease;
+        }
+        #dark-mode-toggle:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(201,169,110,0.6); }
+        body.dark-mode #dark-mode-toggle {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 1px solid #c9a96e;
+        }
+        #lang-switcher { position: relative; }
+        #lang-toggle-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #c9a96e; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.3rem; color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: all 0.3s ease;
+        }
+        #lang-toggle-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(201,169,110,0.4); }
+        body.dark-mode #lang-toggle-btn { background: linear-gradient(135deg, #1a1a1a, #0f0f0f); }
+        #lang-dropdown {
+            position: absolute; bottom: 60px; left: 0;
+            background: #fff; border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden; min-width: 170px;
+            display: none; flex-direction: column; border: 1px solid #e8e0d5;
+        }
+        #lang-dropdown.open { display: flex; }
+        body.dark-mode #lang-dropdown { background: #1e1e1e; border-color: #2e2e2e; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .lang-option {
+            padding: 11px 18px; cursor: pointer; font-size: 0.92rem; color: #333;
+            display: flex; align-items: center; gap: 10px; transition: background 0.2s;
+            border: none; background: transparent; width: 100%; text-align: right;
+        }
+        .lang-option:hover { background: rgba(201,169,110,0.12); }
+        .lang-option.active { background: rgba(201,169,110,0.2); color: #a07840; font-weight: 600; }
+        body.dark-mode .lang-option { color: #d4c8b8; }
+        body.dark-mode .lang-option:hover { background: rgba(201,169,110,0.1); }
+        body.dark-mode .lang-option.active { color: #c9a96e; }
+        .lang-flag { font-size: 1.2rem; }
+    </style>
+
+</head>
+<body>
+
+    <!-- زر الدارك مود + قائمة اللغات -->
+    <div id="floating-controls">
+        <button id="dark-mode-toggle" title="تبديل الوضع الليلي">
+            <i class="fas fa-moon" id="dark-icon"></i>
+        </button>
+        <div id="lang-switcher">
+            <button id="lang-toggle-btn" title="تغيير اللغة">🌐</button>
+            <div id="lang-dropdown">
+                <button class="lang-option active" data-lang="ar"><span class="lang-flag">🇯🇴</span> عربي (الأردن)</button>
+                <button class="lang-option" data-lang="en"><span class="lang-flag">🇺🇸</span> English</button>
+                <button class="lang-option" data-lang="fr"><span class="lang-flag">🇫🇷</span> Français</button>
+                <button class="lang-option" data-lang="ku"><span class="lang-flag">🏳️</span> کوردی</button>
+                <button class="lang-option" data-lang="tr"><span class="lang-flag">🇹🇷</span> Türkçe</button>
+                <button class="lang-option" data-lang="zh"><span class="lang-flag">🇨🇳</span> 中文</button>
+                <button class="lang-option" data-lang="hi"><span class="lang-flag">🇮🇳</span> हिन्दी</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- الهيدر ونظام التنقل -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="main-logo">
+                <i class="fas fa-music"></i>
+                <span>موسيقاتي</span>
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="index.html" class="nav-link" id="nav-home">الرئيسية</a>
+                <a href="shop.html" class="nav-link" id="nav-shop">المتجر</a>
+                <a href="gifts.html" class="nav-link active" id="nav-gifts">الهدايا</a>
+                <a href="offers.html" class="nav-link" id="nav-offers">العروض الخاصة</a>
+                <a href="about.html" class="nav-link" id="nav-about">من نحن</a>
+                <a href="contact.html" class="nav-link" id="nav-contact">تواصل معنا</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="cart-icon-btn" id="cart-toggle-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <i class="fas fa-bars mobile-menu-toggle" id="mobile-toggle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- سلة التسوق الجانبية (Cart Drawer) -->
+    <div class="cart-drawer" id="cart-sidebar">
+        <div class="cart-header">
+            <span class="cart-title"><i class="fas fa-shopping-cart"></i> سلة مشترياتك</span>
+            <i class="fas fa-times close-cart-btn" id="close-cart"></i>
+        </div>
+        <div class="cart-items-list" id="cart-items">
+            <!-- سيتم توليد العناصر هنا ديناميكياً بواسطة جافا سكريبت -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>المجموع الكلي:</span>
+                <span class="cart-total-price" id="cart-total">0.00 د.أ</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="btn-checkout">تأكيد الطلب والشراء</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-bg-overlay"></div>
+
+    <!-- نافذة منبثقة لتفاصيل المنتج (Product Modal) -->
+    <div class="modal" id="product-detail-modal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal-btn"></i>
+            <div class="modal-img-side">
+                <img src="" alt="">
+            </div>
+            <div class="modal-info-side">
+                <span class="product-category">تصنيف</span>
+                <h2 class="modal-title">اسم المنتج</h2>
+                <div class="product-rating" style="margin-bottom: 15px;">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="modal-desc">وصف المنتج المفصل سيظهر هنا لتوضيح الخامات وجودة الصوت والاستخدام.</p>
+                <div class="modal-footer">
+                    <div class="product-price">0.00 د.أ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- هيدر الصفحة الرئيسي -->
+    <section style="padding: 120px 20px 20px 20px;">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 20px;">
+                <span class="section-subtitle">الهدايا والمفاجآت الموسيقية</span>
+                <h2 class="section-title">صمم كرت هدية لعشاق الألحان</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- واجهة تخصيص بطاقات الهدايا التفاعلية -->
+    <section style="padding: 20px 20px 60px 20px;">
+        <div class="container">
+            <div class="gifts-grid">
+                
+                <!-- لوحة التخصيص والمدخلات -->
+                <div class="gift-customizer">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: var(--accent); border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                        <i class="fas fa-gift"></i> تفاصيل بطاقة الهدية
+                    </h3>
+                    <div class="customizer-form">
+                        <div class="form-group">
+                            <label for="gift-from">من (اسم المرسل):</label>
+                            <input type="text" id="gift-from" placeholder="أدخل اسمك الكريم">
+                        </div>
+                        <div class="form-group">
+                            <label for="gift-to">إلى (اسم المستلم):</label>
+                            <input type="text" id="gift-to" placeholder="أدخل اسم الشخص المهداة إليه">
+                        </div>
+                        <div class="form-group">
+                            <label for="gift-value">قيمة الكوبون المالي بالدينار الأردني:</label>
+                            <select id="gift-value">
+                                <option value="25">25 د.أ</option>
+                                <option value="50" selected>50 د.أ</option>
+                                <option value="100">100 د.أ</option>
+                                <option value="150">150 د.أ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gift-msg">رسالتك الخاصة أو تهنئتك:</label>
+                            <textarea id="gift-msg" rows="3" placeholder="اكتب تمنياتك الطيبة هنا لتظهر على الكرت..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="gift-theme">اختر طابع ولون الكرت الفني:</label>
+                            <select id="gift-theme">
+                                <option value="classic">كلاسيكي خشبي دافئ (Classic Wood)</option>
+                                <option value="golden">نحاسي ذهبي فاخر (Golden Sand)</option>
+                                <option value="royal">كحلي ملكي عميق (Royal Blue)</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="gift-submit-btn" style="margin-top: 10px;">
+                            <i class="fas fa-shopping-cart"></i> تصميم الكرت وإضافته للسلة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- معاينة حية تفاعلية -->
+                <div class="gift-preview-side">
+                    <div class="gift-card-preview theme-classic" id="gift-card-preview">
+                        <div class="gift-card-logo">
+                            <span class="brand"><i class="fas fa-music"></i> موسيقاتي</span>
+                            <span style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">Gift Card</span>
+                        </div>
+                        
+                        <div class="gift-card-value">50 د.أ</div>
+                        
+                        <div style="font-size: 0.95rem; font-style: italic; min-height: 50px;" class="gift-msg-text">
+                            رسالتك الموسيقية الخاصة ستظهر هنا...
+                        </div>
+                        
+                        <div class="gift-card-details">
+                            <div>
+                                <span style="font-size: 0.75rem; display: block; opacity: 0.7;">إلى:</span>
+                                <span class="to-name">اسم المستلم</span>
+                            </div>
+                            <div>
+                                <span style="font-size: 0.75rem; display: block; opacity: 0.7;">من:</span>
+                                <span class="from-name">اسم المرسل</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إكسسوارات وهدايا إضافية جاهزة -->
+            <div style="margin-top: 80px;">
+                <div class="section-header">
+                    <span class="section-subtitle">إكسسوارات موسيقية وباقات جاهزة</span>
+                    <h2 class="section-title">إضافات تكمل نغماتك</h2>
+                </div>
+                
+                <div class="products-grid">
+                    <!-- هدية 1 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.pexels.com/photos/1627936/pexels-photo-1627936.jpeg?auto=compress&cs=tinysrgb&w=600" alt="أوتار عود فاخرة">
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">أوتار وإكسسوارات</span>
+                            <h3 class="product-name">أوتار عود كيرشنر ألمانية فاخرة</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">35 د.أ</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('acc-1', 'أوتار عود كيرشنر ألمانية فاخرة', '35', 'https://images.pexels.com/photos/1627936/pexels-photo-1627936.jpeg?auto=compress&cs=tinysrgb&w=600')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- هدية 2 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.pexels.com/photos/3394658/pexels-photo-3394658.jpeg?auto=compress&cs=tinysrgb&w=600" alt="حامل نوتة معدني متطور">
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">قواعد وحوامل</span>
+                            <h3 class="product-name">حامل نوتة وموسيقى معدني قابل للطي</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">18 د.أ</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('acc-2', 'حامل نوتة وموسيقى معدني قابل للطي', '18', 'https://images.pexels.com/photos/3394658/pexels-photo-3394658.jpeg?auto=compress&cs=tinysrgb&w=600')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- هدية 3 -->
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?q=80&w=600&auto=format&fit=crop" alt="حقيبة عود مبطنة فاخرة">
+                        </div>
+                        <div class="product-details">
+                            <span class="product-category">حقائب وحماية</span>
+                            <h3 class="product-name">حقيبة عود جلدية مبطنة ضد الصدمات والماء</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">45 د.أ</div>
+                                <button class="add-to-cart-btn" onclick="addToCart('acc-3', 'حقيبة عود جلدية مبطنة ضد الصدمات', '45', 'https://images.unsplash.com/photo-1552422535-c45813c61732?q=80&w=600&auto=format&fit=crop')"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                    <i class="fas fa-music"></i>
+                    <span>موسيقاتي</span>
+                </a>
+                <p>متجر موسيقاتي الرائد لبيع وصيانة الآلات الموسيقية والإكسسوارات في الأردن. نهدف لتمكين المواهب الفنية بأفضل الأدوات وبأسعار مناسبة للجميع.</p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="shop.html">المتجر</a></li>
+                    <li><a href="gifts.html">الهدايا</a></li>
+                    <li><a href="offers.html">العروض الخاصة</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط الدعم</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                    <li><a href="contact.html#map">موقع المتجر</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-left: 10px;"></i> شارع الرينبو، جبل عمان، الأردن</p>
+                <p style="margin-top: 10px;"><i class="fas fa-phone" style="color: var(--accent); margin-left: 10px;"></i> 962791234567+</p>
+                <p style="margin-top: 10px;"><i class="fas fa-envelope" style="color: var(--accent); margin-left: 10px;"></i> info@mosiqati.com</p>
+            </div>
+        </div>
+        <div class="copyright-text">
+            &copy; 2026 متجر موسيقاتي (MOSIQATI). جميع الحقوق محفوظة. تم التطوير لصالح الوحدة السابعة - BTEC Level 2.
+        </div>
+    </footer>
+
+    <!-- Main JS file -->
+    <script src="js/main.js"></script>
+
+    <script>
+    const translations = {
+        ar:{dir:"rtl",lang:"ar",title:"موسيقاتي | بطاقات الهدايا والإكسسوارات الموسيقية",
+            "nav-home":"الرئيسية","nav-shop":"المتجر","nav-gifts":"الهدايا","nav-offers":"العروض الخاصة","nav-about":"من نحن","nav-contact":"تواصل معنا",
+            "logo-text":"موسيقاتي","page-sub":"الهدايا والمفاجآت الموسيقية","page-title":"صمم كرت هدية لعشاق الألحان",
+            "gift-from-label":"من (اسم المرسل):","gift-to-label":"إلى (اسم المستلم):","gift-val-label":"قيمة الكوبون المالي بالدينار الأردني:",
+            "gift-msg-label":"رسالتك الخاصة أو تهنئتك:","gift-theme-label":"اختر طابع ولون الكرت الفني:",
+            "gift-btn":"تصميم الكرت وإضافته للسلة","acc-sub":"إكسسوارات موسيقية وباقات جاهزة","acc-title":"إضافات تكمل نغماتك",
+            "checkout":"تأكيد الطلب والشراء","cart-title":"سلة مشترياتك","cart-total":"المجموع الكلي:"},
+        en:{dir:"ltr",lang:"en",title:"MOSIQATI | Gift Cards & Musical Accessories",
+            "nav-home":"Home","nav-shop":"Shop","nav-gifts":"Gifts","nav-offers":"Special Offers","nav-about":"About Us","nav-contact":"Contact",
+            "logo-text":"MOSIQATI","page-sub":"Musical Gifts & Surprises","page-title":"Design a Gift Card for Music Lovers",
+            "gift-from-label":"From (Sender Name):","gift-to-label":"To (Recipient Name):","gift-val-label":"Voucher Value (JOD):",
+            "gift-msg-label":"Your Personal Message:","gift-theme-label":"Choose Card Theme & Color:",
+            "gift-btn":"Design Card & Add to Cart","acc-sub":"Musical Accessories & Ready Packages","acc-title":"Additions That Complete Your Music",
+            "checkout":"Confirm & Checkout","cart-title":"Your Shopping Cart","cart-total":"Total:"},
+        fr:{dir:"ltr",lang:"fr",title:"MOSIQATI | Cartes Cadeaux & Accessoires Musicaux",
+            "nav-home":"Accueil","nav-shop":"Boutique","nav-gifts":"Cadeaux","nav-offers":"Offres Spéciales","nav-about":"À Propos","nav-contact":"Contact",
+            "logo-text":"MOSIQATI","page-sub":"Cadeaux & Surprises Musicaux","page-title":"Créez une Carte Cadeau pour les Mélomanes",
+            "gift-from-label":"De (Expéditeur):","gift-to-label":"À (Destinataire):","gift-val-label":"Valeur du Bon (JOD):",
+            "gift-msg-label":"Votre Message Personnel:","gift-theme-label":"Choisissez le Thème de la Carte:",
+            "gift-btn":"Créer & Ajouter au Panier","acc-sub":"Accessoires & Packs Prêts","acc-title":"Des Ajouts qui Complètent Votre Musique",
+            "checkout":"Confirmer la Commande","cart-title":"Votre Panier","cart-total":"Total:"},
+        ku:{dir:"rtl",lang:"ku",title:"موسیقاتی | کارتی دیاری و ئەکسسواری موسیقی",
+            "nav-home":"سەرەکی","nav-shop":"فرۆشگا","nav-gifts":"دیاری","nav-offers":"پێشکەشکراوەکان","nav-about":"دەربارەی ئێمە","nav-contact":"پەیوەندی",
+            "logo-text":"موسیقاتی","page-sub":"دیاری و مەلامەرجی موسیقی","page-title":"کارتی دیاری بۆ ئەوانەی موسیقیان خۆشه",
+            "gift-from-label":"لە (ناوی ناردەر):","gift-to-label":"بۆ (ناوی وەرگر):","gift-val-label":"بەهای کوپۆن (دینار):",
+            "gift-msg-label":"پەیامی تایبەتی خۆت:","gift-theme-label":"تیمی کارت هەڵبژێرە:",
+            "gift-btn":"کارت دیزاین بکە و زیادبکە","acc-sub":"ئەکسسواری موسیقی","acc-title":"زیادکارییەکان",
+            "checkout":"داواکاری پشتڕاست بکەوە","cart-title":"سەبەتەی کڕینت","cart-total":"کۆی گشتی:"},
+        tr:{dir:"ltr",lang:"tr",title:"MOSİQATİ | Hediye Kartları & Müzik Aksesuarları",
+            "nav-home":"Ana Sayfa","nav-shop":"Mağaza","nav-gifts":"Hediyeler","nav-offers":"Özel Teklifler","nav-about":"Hakkımızda","nav-contact":"İletişim",
+            "logo-text":"MOSIQATI","page-sub":"Müzikal Hediyeler & Sürprizler","page-title":"Müzik Severler İçin Hediye Kartı Tasarlayın",
+            "gift-from-label":"Kimden (Gönderen Adı):","gift-to-label":"Kime (Alıcı Adı):","gift-val-label":"Kupon Değeri (JOD):",
+            "gift-msg-label":"Kişisel Mesajınız:","gift-theme-label":"Kart Teması Seçin:",
+            "gift-btn":"Kartı Tasarla & Sepete Ekle","acc-sub":"Müzik Aksesuarları & Hazır Paketler","acc-title":"Müziğinizi Tamamlayan Eklemeler",
+            "checkout":"Siparişi Onayla","cart-title":"Alışveriş Sepetiniz","cart-total":"Genel Toplam:"},
+        zh:{dir:"ltr",lang:"zh",title:"MOSIQATI | 礼品卡 & 音乐配件",
+            "nav-home":"首页","nav-shop":"商店","nav-gifts":"礼品","nav-offers":"特别优惠","nav-about":"关于我们","nav-contact":"联系我们",
+            "logo-text":"MOSIQATI","page-sub":"音乐礼品与惊喜","page-title":"为音乐爱好者设计礼品卡",
+            "gift-from-label":"寄件人（发件人姓名）：","gift-to-label":"收件人（收件人姓名）：","gift-val-label":"优惠券价值（第纳尔）：",
+            "gift-msg-label":"您的个人留言：","gift-theme-label":"选择卡片主题：",
+            "gift-btn":"设计卡片并加入购物车","acc-sub":"音乐配件与现成套装","acc-title":"让您的音乐更完整",
+            "checkout":"确认并结账","cart-title":"您的购物车","cart-total":"总计:"},
+        hi:{dir:"ltr",lang:"hi",title:"MOSIQATI | गिफ्ट कार्ड और संगीत सहायक उपकरण",
+            "nav-home":"होम","nav-shop":"शॉप","nav-gifts":"उपहार","nav-offers":"विशेष ऑफर","nav-about":"हमारे बारे में","nav-contact":"संपर्क",
+            "logo-text":"MOSIQATI","page-sub":"संगीत उपहार और आश्चर्य","page-title":"संगीत प्रेमियों के लिए गिफ्ट कार्ड डिज़ाइन करें",
+            "gift-from-label":"प्रेषक का नाम:","gift-to-label":"प्राप्तकर्ता का नाम:","gift-val-label":"कूपन मूल्य (JOD):",
+            "gift-msg-label":"आपका व्यक्तिगत संदेश:","gift-theme-label":"कार्ड थीम चुनें:",
+            "gift-btn":"कार्ड डिज़ाइन करें & कार्ट में जोड़ें","acc-sub":"संगीत सहायक उपकरण और तैयार पैकेज","acc-title":"आपके संगीत को पूरा करने वाले जोड़",
+            "checkout":"ऑर्डर कन्फर्म करें","cart-title":"आपकी शॉपिंग कार्ट","cart-total":"कुल:"}
+    };
+    (function(){
+        const darkBtn=document.getElementById('dark-mode-toggle');
+        const darkIcon=document.getElementById('dark-icon');
+        if(localStorage.getItem('mosiqati-theme')==='dark'){document.body.classList.add('dark-mode');darkIcon.className='fas fa-sun';}
+        darkBtn.addEventListener('click',()=>{
+            document.body.classList.toggle('dark-mode');
+            const d=document.body.classList.contains('dark-mode');
+            darkIcon.className=d?'fas fa-sun':'fas fa-moon';
+            localStorage.setItem('mosiqati-theme',d?'dark':'light');
+        });
+        const langToggle=document.getElementById('lang-toggle-btn');
+        const langDropdown=document.getElementById('lang-dropdown');
+        const langOptions=document.querySelectorAll('.lang-option');
+        langToggle.addEventListener('click',(e)=>{e.stopPropagation();langDropdown.classList.toggle('open');});
+        document.addEventListener('click',()=>langDropdown.classList.remove('open'));
+        function applyLang(lang){
+            const t=translations[lang];if(!t)return;
+            document.documentElement.setAttribute('lang',t.lang);
+            document.documentElement.setAttribute('dir',t.dir);
+            document.title=t.title;
+            ['nav-home','nav-shop','nav-gifts','nav-offers','nav-about','nav-contact'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=t[id];});
+            const logoSpan=document.querySelector('#main-logo span');if(logoSpan)logoSpan.textContent=t['logo-text'];
+            const subs=document.querySelectorAll('.section-subtitle');
+            const titles=document.querySelectorAll('.section-title');
+            if(subs[0])subs[0].textContent=t['page-sub'];
+            if(titles[0])titles[0].textContent=t['page-title'];
+            if(subs[1])subs[1].textContent=t['acc-sub'];
+            if(titles[1])titles[1].textContent=t['acc-title'];
+            const labels=document.querySelectorAll('.form-group label');
+            if(labels[0])labels[0].textContent=t['gift-from-label'];
+            if(labels[1])labels[1].textContent=t['gift-to-label'];
+            if(labels[2])labels[2].textContent=t['gift-val-label'];
+            if(labels[3])labels[3].textContent=t['gift-msg-label'];
+            if(labels[4])labels[4].textContent=t['gift-theme-label'];
+            const gBtn=document.getElementById('gift-submit-btn');if(gBtn)gBtn.innerHTML='<i class="fas fa-shopping-cart"></i> '+t['gift-btn'];
+            const cb=document.getElementById('btn-checkout');if(cb)cb.textContent=t['checkout'];
+            const ct=document.querySelector('.cart-title');if(ct)ct.innerHTML='<i class="fas fa-shopping-cart"></i> '+t['cart-title'];
+            const ctl=document.querySelector('.cart-total-row span:first-child');if(ctl)ctl.textContent=t['cart-total'];
+            langOptions.forEach(o=>o.classList.toggle('active',o.dataset.lang===lang));
+            localStorage.setItem('mosiqati-lang',lang);
+        }
+        langOptions.forEach(opt=>opt.addEventListener('click',()=>{applyLang(opt.dataset.lang);langDropdown.classList.remove('open');}));
+        const savedLang=localStorage.getItem('mosiqati-lang')||'ar';
+        if(savedLang!=='ar')applyLang(savedLang);
+    })();
+    </script>
+
+</body>
+</html>

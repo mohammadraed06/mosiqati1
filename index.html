@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسيقاتي | عالم الآلات الموسيقية الفاخرة في الأردن</title>
+    <meta name="description" content="متجر موسيقاتي (MOSIQATI) هو وجهتك الأولى في الأردن لشراء الآلات الموسيقية الفاخرة من عود وجيتار وبيانو ودرمز وإكسسوارات بأسعار منافسة وجودة لا تضاهى.">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Dark Mode & Language Switcher -->
+    <style>
+        /* ===== DARK MODE ===== */
+        body.dark-mode {
+            background-color: #0f0f0f !important;
+            color: #e8e0d5 !important;
+        }
+        body.dark-mode header {
+            background: rgba(15,15,15,0.97) !important;
+            border-bottom: 1px solid #2a2a2a !important;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.6) !important;
+        }
+        body.dark-mode .nav-link { color: #d4c8b8 !important; }
+        body.dark-mode .nav-link:hover,
+        body.dark-mode .nav-link.active { color: #c9a96e !important; }
+        body.dark-mode section,
+        body.dark-mode #features,
+        body.dark-mode #testimonials,
+        body.dark-mode .wooden-section { background: #0f0f0f !important; }
+        body.dark-mode .feature-card {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+        }
+        body.dark-mode .feature-card:hover {
+            background: #222 !important;
+            box-shadow: 0 8px 30px rgba(201,169,110,0.15) !important;
+        }
+        body.dark-mode .promo-banner {
+            background: linear-gradient(135deg, #1a1a1a, #242424) !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode .wooden-card {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode .wooden-card:hover {
+            box-shadow: 0 10px 40px rgba(201,169,110,0.2) !important;
+        }
+        body.dark-mode footer {
+            background: #0a0a0a !important;
+            border-top: 1px solid #2a2a2a !important;
+        }
+        body.dark-mode .cart-drawer {
+            background: #1a1a1a !important;
+        }
+        body.dark-mode .cart-header {
+            background: #141414 !important;
+            border-bottom-color: #2e2e2e !important;
+        }
+        body.dark-mode .cart-footer {
+            background: #141414 !important;
+            border-top-color: #2e2e2e !important;
+        }
+        body.dark-mode .modal-content {
+            background: #1a1a1a !important;
+            border-color: #2e2e2e !important;
+        }
+        body.dark-mode p,
+        body.dark-mode .feature-desc,
+        body.dark-mode .section-desc { color: #b0a898 !important; }
+        body.dark-mode .section-title { color: #e8e0d5 !important; }
+        body.dark-mode .footer-links a { color: #b0a898 !important; }
+        body.dark-mode .footer-links a:hover { color: #c9a96e !important; }
+        body.dark-mode .copyright-text {
+            color: #666 !important;
+            border-top-color: #2a2a2a !important;
+        }
+        body.dark-mode .wooden-info h3 { color: #e8e0d5 !important; }
+        body.dark-mode .wooden-info p { color: #b0a898 !important; }
+        body.dark-mode .hero-overlay {
+            background: linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.5) 100%) !important;
+        }
+
+        /* ===== FLOATING CONTROLS (Dark Mode + Language) ===== */
+        #floating-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            z-index: 9999;
+        }
+        /* Dark Mode Toggle Button */
+        #dark-mode-toggle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9a96e, #a07840);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(201,169,110,0.4);
+            transition: all 0.3s ease;
+        }
+        #dark-mode-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(201,169,110,0.6);
+        }
+        body.dark-mode #dark-mode-toggle {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 1px solid #c9a96e;
+        }
+
+        /* Language Switcher */
+        #lang-switcher {
+            position: relative;
+        }
+        #lang-toggle-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid #c9a96e;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        #lang-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(201,169,110,0.4);
+        }
+        body.dark-mode #lang-toggle-btn {
+            background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+        }
+        #lang-dropdown {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            min-width: 170px;
+            display: none;
+            flex-direction: column;
+            border: 1px solid #e8e0d5;
+        }
+        #lang-dropdown.open { display: flex; }
+        body.dark-mode #lang-dropdown {
+            background: #1e1e1e;
+            border-color: #2e2e2e;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .lang-option {
+            padding: 11px 18px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: right;
+        }
+        .lang-option:hover { background: rgba(201,169,110,0.12); }
+        .lang-option.active {
+            background: rgba(201,169,110,0.2);
+            color: #a07840;
+            font-weight: 600;
+        }
+        body.dark-mode .lang-option { color: #d4c8b8; }
+        body.dark-mode .lang-option:hover { background: rgba(201,169,110,0.1); }
+        body.dark-mode .lang-option.active { color: #c9a96e; }
+        .lang-flag { font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <!-- زر الدارك مود + قائمة اللغات -->
+    <div id="floating-controls">
+        <button id="dark-mode-toggle" title="تبديل الوضع الليلي">
+            <i class="fas fa-moon" id="dark-icon"></i>
+        </button>
+        <div id="lang-switcher">
+            <button id="lang-toggle-btn" title="تغيير اللغة">🌐</button>
+            <div id="lang-dropdown">
+                <button class="lang-option active" data-lang="ar" data-dir="rtl"><span class="lang-flag">🇯🇴</span> عربي (الأردن)</button>
+                <button class="lang-option" data-lang="en" data-dir="ltr"><span class="lang-flag">🇺🇸</span> English</button>
+                <button class="lang-option" data-lang="fr" data-dir="ltr"><span class="lang-flag">🇫🇷</span> Français</button>
+                <button class="lang-option" data-lang="ku" data-dir="rtl"><span class="lang-flag">🏳️</span> کوردی</button>
+                <button class="lang-option" data-lang="tr" data-dir="ltr"><span class="lang-flag">🇹🇷</span> Türkçe</button>
+                <button class="lang-option" data-lang="zh" data-dir="ltr"><span class="lang-flag">🇨🇳</span> 中文</button>
+                <button class="lang-option" data-lang="hi" data-dir="ltr"><span class="lang-flag">🇮🇳</span> हिन्दी</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر ونظام التنقل -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="main-logo">
+                <i class="fas fa-music"></i>
+                <span>موسيقاتي</span>
+            </a>
+            
+            <nav class="nav-menu" id="navigation-menu">
+                <a href="index.html" class="nav-link active" id="nav-home">الرئيسية</a>
+                <a href="shop.html" class="nav-link" id="nav-shop">المتجر</a>
+                <a href="gifts.html" class="nav-link" id="nav-gifts">الهدايا</a>
+                <a href="offers.html" class="nav-link" id="nav-offers">العروض الخاصة</a>
+                <a href="about.html" class="nav-link" id="nav-about">من نحن</a>
+                <a href="contact.html" class="nav-link" id="nav-contact">تواصل معنا</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="cart-icon-btn" id="cart-toggle-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <i class="fas fa-bars mobile-menu-toggle" id="mobile-toggle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- سلة التسوق الجانبية (Cart Drawer) -->
+    <div class="cart-drawer" id="cart-sidebar">
+        <div class="cart-header">
+            <span class="cart-title"><i class="fas fa-shopping-cart"></i> سلة مشترياتك</span>
+            <i class="fas fa-times close-cart-btn" id="close-cart"></i>
+        </div>
+        <div class="cart-items-list" id="cart-items">
+            <!-- سيتم توليد العناصر هنا ديناميكياً بواسطة جافا سكريبت -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>المجموع الكلي:</span>
+                <span class="cart-total-price" id="cart-total">0.00 د.أ</span>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="btn-checkout">تأكيد الطلب والشراء</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-bg-overlay"></div>
+
+    <!-- نافذة منبثقة لتفاصيل المنتج (Product Modal) -->
+    <div class="modal" id="product-detail-modal">
+        <div class="modal-content">
+            <i class="fas fa-times close-modal-btn"></i>
+            <div class="modal-img-side">
+                <img src="" alt="">
+            </div>
+            <div class="modal-info-side">
+                <span class="product-category">تصنيف</span>
+                <h2 class="modal-title">اسم المنتج</h2>
+                <div class="product-rating" style="margin-bottom: 15px;">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="modal-desc">وصف المنتج المفصل سيظهر هنا لتوضيح الخامات وجودة الصوت والاستخدام.</p>
+                <div class="modal-footer">
+                    <div class="product-price">0.00 د.أ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيرو سيكشن (Hero Section) -->
+    <section class="hero" id="home-hero">
+        <div class="hero-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1400&auto=format&fit=crop" alt="بيانو فاخر - متجر موسيقاتي" class="hero-bg-img">
+        <div class="hero-content">
+            <span class="hero-badge">أرقى الآلات الموسيقية في عمان والأردن</span>
+            <h1 class="hero-title">اعزف ألحان شغفك مع <span>موسيقاتي</span></h1>
+            <p class="hero-subtitle">نقدم لك تشكيلة من الأعواد الشامية والآلات الإيقاعية والقمصان الموسيقية والإكسسوارات المصممة بأعلى معايير الجودة لتلهم رحلتك الفنية.</p>
+            <div class="hero-btns">
+                <a href="shop.html" class="btn btn-primary" id="hero-btn-shop"><i class="fas fa-shopping-cart"></i> تسوق الآن</a>
+                <a href="about.html" class="btn btn-secondary" id="hero-btn-about"><i class="fas fa-info-circle"></i> تعرف علينا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- أقسام المميزات -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">لماذا تختارنا</span>
+                <h2 class="section-title">تجربة موسيقية متكاملة</h2>
+            </div>
+            <div class="features-grid">
+                <!-- ميزة 1 -->
+                <div class="feature-card">
+                    <i class="fas fa-guitar feature-icon"></i>
+                    <h3 class="feature-title">آلات أصلية 100%</h3>
+                    <p class="feature-desc">نوفر آلات موسيقية أصلية من كبرى الماركات العالمية والأعواد الشامية والمصرية المصنوعة يدوياً بكفاءة عالية.</p>
+                </div>
+                <!-- ميزة 2 -->
+                <div class="feature-card">
+                    <i class="fas fa-tools feature-icon"></i>
+                    <h3 class="feature-title">صيانة ودعم احترافي</h3>
+                    <p class="feature-desc">فريقنا يضم خبراء عازفين يقدمون خدمات ضبط الأوتار، تركيب المفاتيح وصيانة وتلميع الأعواد والبيانو بدقة متناهية.</p>
+                </div>
+                <!-- ميزة 3 -->
+                <div class="feature-card">
+                    <i class="fas fa-truck-fast feature-icon"></i>
+                    <h3 class="feature-title">توصيل سريع وآمن</h3>
+                    <p class="feature-desc">توصيل لجميع محافظات الأردن مع تغليف مقوى خاص لحماية الآلات من الخدوش أو العوامل الجوية أثناء النقل.</p>
+                </div>
+            </div>
+
+            <!-- بنر ترويجي لصفحة العروض -->
+            <div class="promo-banner">
+                <div class="promo-img-side">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" alt="أواني خشبية موسيقية">
+                </div>
+                <div class="promo-text-side">
+                    <h3>باقة المبتدئين الحصرية!</h3>
+                    <p>احصل على جيتار كلاسيكي ياماها الأصلي بالإضافة إلى حقيبة مقاومة للماء، طقم أوتار إضافي، وحامل نوتة معدني بخصم يصل إلى 20% لفترة محدودة جداً.</p>
+                    <div>
+                        <a href="offers.html" class="btn btn-primary"><i class="fas fa-fire"></i> استكشف العروض الحالية</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- آراء العملاء -->
+    <section id="testimonials" style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">شهادات نعتز بها</span>
+                <h2 class="section-title">ماذا يقول عازفونا؟</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" style="padding: 30px; text-align: right;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100" alt="أحمد الزعبي" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="color: var(--accent);">أحمد الزعبي</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">عازف عود هاوٍ - عمان</span>
+                        </div>
+                    </div>
+                    <p class="feature-desc" style="font-style: italic;">"اشتريت العود الشامي من موسيقاتي قبل 3 أشهر، الصوت دافئ جداً والأخشاب ممتازة. كما أن خدمة التعديل المجانية وضبط الأوتار عند الاستلام كانت مذهلة."</p>
+                </div>
+
+                <div class="feature-card" style="padding: 30px; text-align: right;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100" alt="سارة حداد" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="color: var(--accent);">سارة حداد</h4>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">معلمة بيانو - إربد</span>
+                        </div>
+                    </div>
+                    <p class="feature-desc" style="font-style: italic;">"البيانو الديجيتال رولاند رائع ومناسب لطلابي. متجر موسيقاتي قدم لي أفضل نصيحة للشراء وقاموا بشحن البيانو وبنائه في بيتي مجاناً."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأواني الخشبية المميزة -->
+    <section id="wooden-collection" class="wooden-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">حرفية وأناقة</span>
+                <h2 class="section-title">أواني خشبية <span class="accent-text">مميزة</span></h2>
+                <p class="section-desc">مجموعة حصرية من الأواني الخشبية المصنوعة يدوياً من أجود أنواع الخشب، تجمع بين الجمال والوظيفة في تصميم فريد يعكس روح الحرفية العريقة</p>
+            </div>
+            <div class="wooden-grid">
+                <div class="wooden-card">
+                    <div class="wooden-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1635274605638-d44babc08a4f?q=80&w=600&auto=format&fit=crop" alt="وعاء خشبي منحوت يدوياً">
+                        <span class="wooden-badge">حرفي يدوي</span>
+                    </div>
+                    <div class="wooden-info">
+                        <h3>وعاء منحوت من خشب الزيتون</h3>
+                        <p>منحوت يدوياً من خشب زيتون أردني أصيل عمره مئات السنين، يتميز بخطوطه الطبيعية الفريدة</p>
+                        <div class="wooden-price">
+                            <span>45.00 د.أ</span>
+                            <a href="shop.html" class="btn-wood">اقتنِه الآن</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="wooden-card wooden-card-featured">
+                    <div class="wooden-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?q=80&w=600&auto=format&fit=crop" alt="طقم أواني خشبية فاخرة">
+                        <span class="wooden-badge wooden-badge-gold">الأكثر مبيعاً</span>
+                    </div>
+                    <div class="wooden-info">
+                        <h3>طقم أواني من خشب الجوز الملكي</h3>
+                        <p>طقم مكوّن من 3 أوانٍ متدرجة الحجم، مصنوعة من خشب الجوز المعتّق بطلاء طبيعي آمن غذائياً</p>
+                        <div class="wooden-price">
+                            <span>120.00 د.أ</span>
+                            <a href="shop.html" class="btn-wood btn-wood-gold">اقتنِه الآن</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="wooden-card">
+                    <div class="wooden-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1489659831163-682b5af42225?q=80&w=600&auto=format&fit=crop" alt="صينية خشبية للخدمة">
+                        <span class="wooden-badge">تحفة فنية</span>
+                    </div>
+                    <div class="wooden-info">
+                        <h3>صينية من خشب الأكاسيا المُعشَّق</h3>
+                        <p>صينية خدمة فاخرة بنقشات هندسية مُعشَّقة من ألوان أخشاب مختلفة، مثالية للهدايا والمناسبات</p>
+                        <div class="wooden-price">
+                            <span>75.00 د.أ</span>
+                            <a href="shop.html" class="btn-wood">اقتنِه الآن</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wooden-cta">
+                <p>كل قطعة تُروى فيها حكاية من الطبيعة — خشب حقيقي، عمل يدوي، جمال لا يتكرر</p>
+                <a href="shop.html" class="btn btn-primary"><i class="fas fa-tree"></i> استعرض المجموعة الكاملة</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px; display: inline-flex;">
+                    <i class="fas fa-music"></i>
+                    <span>موسيقاتي</span>
+                </a>
+                <p>متجر موسيقاتي الرائد لبيع وصيانة الآلات الموسيقية والإكسسوارات في الأردن. نهدف لتمكين المواهب الفنية بأفضل الأدوات وبأسعار مناسبة للجميع.</p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="shop.html">المتجر</a></li>
+                    <li><a href="gifts.html">الهدايا</a></li>
+                    <li><a href="offers.html">العروض الخاصة</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط الدعم</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                    <li><a href="contact.html#map">موقع المتجر</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <p><i class="fas fa-map-marker-alt" style="color: var(--accent); margin-left: 10px;"></i> شارع الرينبو، جبل عمان، الأردن</p>
+                <p style="margin-top: 10px;"><i class="fas fa-phone" style="color: var(--accent); margin-left: 10px;"></i> 962791234567+</p>
+                <p style="margin-top: 10px;"><i class="fas fa-envelope" style="color: var(--accent); margin-left: 10px;"></i> info@mosiqati.com</p>
+            </div>
+        </div>
+        <div class="copyright-text">
+            &copy; 2026 متجر موسيقاتي (MOSIQATI). جميع الحقوق محفوظة. تم التطوير لصالح الوحدة السابعة - BTEC Level 2.
+        </div>
+    </footer>
+
+    <!-- Main JS file -->
+    <script src="js/main.js"></script>
+
+    <!-- Dark Mode + Language Switcher Script -->
+    <script>
+    const translations = {
+        ar: {
+            dir:"rtl",lang:"ar",title:"موسيقاتي | عالم الآلات الموسيقية الفاخرة في الأردن",
+            "nav-home":"الرئيسية","nav-shop":"المتجر","nav-gifts":"الهدايا","nav-offers":"العروض الخاصة","nav-about":"من نحن","nav-contact":"تواصل معنا",
+            "logo-text":"موسيقاتي","hero-badge":"أرقى الآلات الموسيقية في عمان والأردن",
+            "hero-title":"اعزف ألحان شغفك مع <span>موسيقاتي</span>",
+            "hero-subtitle":"نقدم لك تشكيلة من الأعواد الشامية والآلات الإيقاعية والقمصان الموسيقية والإكسسوارات المصممة بأعلى معايير الجودة لتلهم رحلتك الفنية.",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> تسوق الآن',"hero-about":'<i class="fas fa-info-circle"></i> تعرف علينا',
+            "feat-sub":"لماذا تختارنا","feat-title":"تجربة موسيقية متكاملة",
+            "f1t":"آلات أصلية 100%","f1d":"نوفر آلات موسيقية أصلية من كبرى الماركات العالمية والأعواد الشامية والمصرية المصنوعة يدوياً بكفاءة عالية.",
+            "f2t":"صيانة ودعم احترافي","f2d":"فريقنا يضم خبراء عازفين يقدمون خدمات ضبط الأوتار، تركيب المفاتيح وصيانة وتلميع الأعواد والبيانو بدقة متناهية.",
+            "f3t":"توصيل سريع وآمن","f3d":"توصيل لجميع محافظات الأردن مع تغليف مقوى خاص لحماية الآلات من الخدوش أو العوامل الجوية أثناء النقل.",
+            "promo-t":"باقة المبتدئين الحصرية!","promo-d":"احصل على جيتار كلاسيكي ياماها الأصلي بالإضافة إلى حقيبة مقاومة للماء، طقم أوتار إضافي، وحامل نوتة معدني بخصم يصل إلى 20% لفترة محدودة جداً.",
+            "promo-btn":'<i class="fas fa-fire"></i> استكشف العروض الحالية',
+            "test-sub":"شهادات نعتز بها","test-title":"ماذا يقول عازفونا؟",
+            "wood-sub":"حرفية وأناقة","wood-title":'أواني خشبية <span class="accent-text">مميزة</span>',
+            "wood-desc":"مجموعة حصرية من الأواني الخشبية المصنوعة يدوياً من أجود أنواع الخشب، تجمع بين الجمال والوظيفة في تصميم فريد يعكس روح الحرفية العريقة",
+            "wood-cta-p":"كل قطعة تُروى فيها حكاية من الطبيعة — خشب حقيقي، عمل يدوي، جمال لا يتكرر",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> استعرض المجموعة الكاملة',
+            "checkout":"تأكيد الطلب والشراء","cart-title":"سلة مشترياتك","cart-total":"المجموع الكلي:"
+        },
+        en: {
+            dir:"ltr",lang:"en",title:"MOSIQATI | Premium Musical Instruments in Jordan",
+            "nav-home":"Home","nav-shop":"Shop","nav-gifts":"Gifts","nav-offers":"Special Offers","nav-about":"About Us","nav-contact":"Contact",
+            "logo-text":"MOSIQATI","hero-badge":"Jordan's Finest Musical Instruments",
+            "hero-title":"Play Your Passion with <span>MOSIQATI</span>",
+            "hero-subtitle":"Discover our collection of authentic ouds, percussion instruments, and premium accessories crafted to the highest quality standards to inspire your musical journey.",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> Shop Now',"hero-about":'<i class="fas fa-info-circle"></i> About Us',
+            "feat-sub":"Why Choose Us","feat-title":"A Complete Musical Experience",
+            "f1t":"100% Authentic Instruments","f1d":"We provide genuine musical instruments from top global brands alongside handcrafted Syrian and Egyptian ouds.",
+            "f2t":"Professional Maintenance","f2d":"Our expert musician team offers string tuning, key installation, and meticulous oud and piano maintenance.",
+            "f3t":"Fast & Safe Delivery","f3d":"We deliver across all Jordanian governorates with special reinforced packaging to protect instruments.",
+            "promo-t":"Exclusive Beginner Package!","promo-d":"Get an authentic Yamaha classical guitar plus a waterproof bag, extra string set, and metal music stand with up to 20% off.",
+            "promo-btn":'<i class="fas fa-fire"></i> Explore Offers',
+            "test-sub":"Testimonials","test-title":"What Our Musicians Say?",
+            "wood-sub":"Craftsmanship & Elegance","wood-title":'Distinctive <span class="accent-text">Wooden</span> Pieces',
+            "wood-desc":"An exclusive collection of handcrafted wooden items from the finest wood, combining beauty and function in a unique design.",
+            "wood-cta-p":"Every piece tells a story from nature — real wood, handmade, beauty that never repeats.",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> Browse Full Collection',
+            "checkout":"Confirm & Checkout","cart-title":"Your Shopping Cart","cart-total":"Total:"
+        },
+        fr: {
+            dir:"ltr",lang:"fr",title:"MOSIQATI | Instruments de Musique de Luxe en Jordanie",
+            "nav-home":"Accueil","nav-shop":"Boutique","nav-gifts":"Cadeaux","nav-offers":"Offres Spéciales","nav-about":"À Propos","nav-contact":"Contact",
+            "logo-text":"MOSIQATI","hero-badge":"Les meilleurs instruments en Jordanie",
+            "hero-title":"Jouez Votre Passion avec <span>MOSIQATI</span>",
+            "hero-subtitle":"Découvrez notre collection d'ouds authentiques, d'instruments à percussion et d'accessoires premium conçus selon les plus hauts standards de qualité.",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> Acheter maintenant',"hero-about":'<i class="fas fa-info-circle"></i> À propos',
+            "feat-sub":"Pourquoi nous choisir","feat-title":"Une Expérience Musicale Complète",
+            "f1t":"Instruments 100% Authentiques","f1d":"Nous proposons des instruments de musique authentiques des grandes marques mondiales et des ouds syriens et égyptiens faits à la main.",
+            "f2t":"Maintenance & Support Pro","f2d":"Notre équipe d'experts musiciens offre l'accordage, l'installation des clés et l'entretien des ouds et pianos.",
+            "f3t":"Livraison Rapide & Sécurisée","f3d":"Livraison dans tous les gouvernorats jordaniens avec emballage renforcé pour protéger les instruments.",
+            "promo-t":"Pack Débutant Exclusif!","promo-d":"Obtenez une guitare classique Yamaha authentique avec un sac imperméable, des cordes supplémentaires et un pupitre avec jusqu'à 20% de réduction.",
+            "promo-btn":'<i class="fas fa-fire"></i> Explorer les Offres',
+            "test-sub":"Témoignages","test-title":"Ce que disent nos musiciens",
+            "wood-sub":"Artisanat & Élégance","wood-title":'Pièces en Bois <span class="accent-text">Distinctives</span>',
+            "wood-desc":"Une collection exclusive d'articles en bois faits à la main à partir des meilleurs bois, alliant beauté et fonctionnalité.",
+            "wood-cta-p":"Chaque pièce raconte une histoire de la nature — bois véritable, fait main, beauté unique.",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> Voir la Collection',
+            "checkout":"Confirmer la Commande","cart-title":"Votre Panier","cart-total":"Total:"
+        },
+        ku: {
+            dir:"rtl",lang:"ku",title:"موسیقاتی | ئامێرە موسیقییەکان لە ئوردن",
+            "nav-home":"سەرەکی","nav-shop":"فرۆشگا","nav-gifts":"دیاری","nav-offers":"پێشکەشکراوەکان","nav-about":"دەربارەی ئێمە","nav-contact":"پەیوەندی",
+            "logo-text":"موسیقاتی","hero-badge":"باشترین ئامێرە موسیقییەکان لە ئوردن",
+            "hero-title":"هونەرەکەت لەگەڵ <span>موسیقاتی</span> بکە",
+            "hero-subtitle":"کۆمەڵەی ئامێرە موسیقییە ئەسڵییەکانمان بۆ تۆ ئامادەکراوە بە باشترین کوالیتی.",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> ئێستا بکڕە',"hero-about":'<i class="fas fa-info-circle"></i> دەربارەی ئێمە',
+            "feat-sub":"بۆچی ئێمەت هەڵدەبژێرێ","feat-title":"ئەزموونێکی موسیقی تەواو",
+            "f1t":"ئامێرە ئەسڵییەکان %100","f1d":"ئامێرە موسیقییە ئەسڵییەکان لە مارکە جیهانییە گەورەکان دەدەین.",
+            "f2t":"چاکسازی و پشتگیری پسپۆڕ","f2d":"تیمی پسپۆڕانمان خزمەتی چاکسازی عود و پیانۆ دەکات.",
+            "f3t":"گەیاندنی خێرا و پارێزراو","f3d":"گەیاندن بۆ هەموو پارێزگاکانی ئوردن لەگەڵ پاکەتکردنی تایبەت.",
+            "promo-t":"پاکێجی تایبەتی نوێکاران!","promo-d":"گیتارێکی کلاسیکی یاماها ئەسڵی وەربگرە لەگەڵ جانتا و تەلی زیادە بە داشکاندنی 20%.",
+            "promo-btn":'<i class="fas fa-fire"></i> پێشکەشکراوەکان ببینە',
+            "test-sub":"گواهینامەکان","test-title":"موسیقارەکانمان چی دەڵێن؟",
+            "wood-sub":"هونەرمەندی و چاکی","wood-title":'ئەدەواتی دارین <span class="accent-text">تایبەت</span>',
+            "wood-desc":"کۆمەڵەیەکی تایبەت لە ئەدەواتی داری دەستکرد لە باشترین دار.",
+            "wood-cta-p":"هەر پارچەیەک چیرۆکێک لە سروشتدا ئەگێڕێتەوە — داری ئەسڵی، دەستکرد.",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> کۆمەڵەی تەواو ببینە',
+            "checkout":"داواکاری پشتڕاست بکەوە","cart-title":"سەبەتەی کڕینت","cart-total":"کۆی گشتی:"
+        },
+        tr: {
+            dir:"ltr",lang:"tr",title:"MOSİQATİ | Ürdün'de Lüks Müzik Aletleri",
+            "nav-home":"Ana Sayfa","nav-shop":"Mağaza","nav-gifts":"Hediyeler","nav-offers":"Özel Teklifler","nav-about":"Hakkımızda","nav-contact":"İletişim",
+            "logo-text":"MOSİQATİ","hero-badge":"Ürdün'ün En İyi Müzik Aletleri",
+            "hero-title":"Tutkunuzu <span>MOSİQATİ</span> ile Çalın",
+            "hero-subtitle":"Sanatsal yolculuğunuzu ilham vermek için özgün udlar, vurmalı çalgılar ve premium aksesuarlardan oluşan koleksiyonumuzu keşfedin.",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> Hemen Al',"hero-about":'<i class="fas fa-info-circle"></i> Hakkımızda',
+            "feat-sub":"Neden Bizi Seçmelisiniz","feat-title":"Eksiksiz Bir Müzik Deneyimi",
+            "f1t":"%100 Özgün Enstrümanlar","f1d":"Dünya markalarından özgün müzik aletleri ve el yapımı Suriye ve Mısır udları sunuyoruz.",
+            "f2t":"Profesyonel Bakım","f2d":"Uzman müzisyen ekibimiz akort ve ud ile piyano bakımı hizmetleri sunmaktadır.",
+            "f3t":"Hızlı & Güvenli Teslimat","f3d":"Ürdün'ün tüm vilayetlerine özel güçlendirilmiş ambalajla teslimat.",
+            "promo-t":"Özel Başlangıç Paketi!","promo-d":"Yamaha klasik gitarı su geçirmez çanta ve ekstra tel setiyle %20'ye varan indirimle alın.",
+            "promo-btn":'<i class="fas fa-fire"></i> Teklifleri Keşfet',
+            "test-sub":"Görüşler","test-title":"Müzisyenlerimiz Ne Diyor?",
+            "wood-sub":"Ustalık & Zarafet","wood-title":'Özel <span class="accent-text">Ahşap</span> Parçalar',
+            "wood-desc":"En kaliteli ahşaptan el yapımı, güzellik ve işlevselliği birleştiren özel bir koleksiyon.",
+            "wood-cta-p":"Her parça doğadan bir hikaye anlatır — gerçek ahşap, el yapımı.",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> Koleksiyona Göz At',
+            "checkout":"Siparişi Onayla","cart-title":"Alışveriş Sepetiniz","cart-total":"Genel Toplam:"
+        },
+        zh: {
+            dir:"ltr",lang:"zh",title:"MOSIQATI | 约旦高端乐器",
+            "nav-home":"首页","nav-shop":"商店","nav-gifts":"礼品","nav-offers":"特别优惠","nav-about":"关于我们","nav-contact":"联系我们",
+            "logo-text":"MOSIQATI","hero-badge":"约旦最优质的乐器",
+            "hero-title":"用 <span>MOSIQATI</span> 演奏您的激情",
+            "hero-subtitle":"探索我们精心打造的正宗乌德琴、打击乐器和优质配件系列，激励您的音乐之旅。",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> 立即购买',"hero-about":'<i class="fas fa-info-circle"></i> 了解我们',
+            "feat-sub":"为何选择我们","feat-title":"完整的音乐体验",
+            "f1t":"100% 正品乐器","f1d":"我们提供来自全球顶级品牌的正品乐器，以及手工制作的叙利亚和埃及乌德琴。",
+            "f2t":"专业维护与支持","f2d":"我们的专家音乐家团队提供调弦、按键安装以及乌德琴和钢琴的精心维护服务。",
+            "f3t":"快速安全配送","f3d":"配送至约旦所有省份，采用特殊加固包装保护乐器。",
+            "promo-t":"专属初学者套装！","promo-d":"购买正品雅马哈古典吉他，附赠防水包、额外弦组和金属谱架，限时享受高达20%折扣。",
+            "promo-btn":'<i class="fas fa-fire"></i> 探索优惠',
+            "test-sub":"客户评价","test-title":"我们的音乐家怎么说？",
+            "wood-sub":"工艺与优雅","wood-title":'精选 <span class="accent-text">木制</span> 藏品',
+            "wood-desc":"由最优质木材手工制作的独特木制品系列，将美观与实用融于一体。",
+            "wood-cta-p":"每件作品都诉说着来自大自然的故事——真实木材，手工制作，独一无二。",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> 浏览完整系列',
+            "checkout":"确认并结账","cart-title":"您的购物车","cart-total":"总计:"
+        },
+        hi: {
+            dir:"ltr",lang:"hi",title:"MOSIQATI | जॉर्डन में प्रीमियम संगीत वाद्ययंत्र",
+            "nav-home":"होम","nav-shop":"शॉप","nav-gifts":"उपहार","nav-offers":"विशेष ऑफर","nav-about":"हमारे बारे में","nav-contact":"संपर्क",
+            "logo-text":"MOSIQATI","hero-badge":"जॉर्डन के सर्वश्रेष्ठ संगीत वाद्ययंत्र",
+            "hero-title":"<span>MOSIQATI</span> के साथ अपना जुनून बजाएं",
+            "hero-subtitle":"असली उद, पर्कशन वाद्ययंत्रों और प्रीमियम एक्सेसरीज़ का हमारा संग्रह देखें जो आपकी संगीत यात्रा को प्रेरित करेंगे।",
+            "hero-shop":'<i class="fas fa-shopping-cart"></i> अभी खरीदें',"hero-about":'<i class="fas fa-info-circle"></i> हमारे बारे में',
+            "feat-sub":"हमें क्यों चुनें","feat-title":"एक पूर्ण संगीत अनुभव",
+            "f1t":"100% असली वाद्ययंत्र","f1d":"हम वैश्विक शीर्ष ब्रांडों के असली संगीत वाद्ययंत्र और हस्तनिर्मित उद प्रदान करते हैं।",
+            "f2t":"पेशेवर रखरखाव","f2d":"हमारे विशेषज्ञ संगीतकारों की टीम ट्यूनिंग और उद व पियानो के रखरखाव की सेवाएं देती है।",
+            "f3t":"तेज़ और सुरक्षित डिलीवरी","f3d":"जॉर्डन के सभी प्रांतों में विशेष पैकेजिंग के साथ डिलीवरी।",
+            "promo-t":"एक्सक्लूसिव बिगिनर पैकेज!","promo-d":"असली यामाहा गिटार के साथ वाटरप्रूफ बैग और एक्स्ट्रा स्ट्रिंग सेट पर 20% छूट पाएं।",
+            "promo-btn":'<i class="fas fa-fire"></i> ऑफर देखें',
+            "test-sub":"हमारी पहचान","test-title":"हमारे संगीतकार क्या कहते हैं?",
+            "wood-sub":"शिल्प कौशल","wood-title":'विशिष्ट <span class="accent-text">लकड़ी</span> संग्रह',
+            "wood-desc":"सर्वोत्तम लकड़ी से हस्तनिर्मित वस्तुओं का संग्रह जो सुंदरता और कार्यक्षमता को एकत्रित करता है।",
+            "wood-cta-p":"हर टुकड़ा प्रकृति की कहानी बताता है — असली लकड़ी, हस्तनिर्मित, अद्वितीय।",
+            "wood-cta-btn":'<i class="fas fa-tree"></i> पूरा संग्रह देखें',
+            "checkout":"ऑर्डर कन्फर्म करें","cart-title":"आपकी शॉपिंग कार्ट","cart-total":"कुल:"
+        }
+    };
+
+    // Dark Mode
+    const darkBtn = document.getElementById('dark-mode-toggle');
+    const darkIcon = document.getElementById('dark-icon');
+    if(localStorage.getItem('mosiqati-theme')=='dark'){document.body.classList.add('dark-mode');darkIcon.className='fas fa-sun';}
+    darkBtn.addEventListener('click',()=>{
+        document.body.classList.toggle('dark-mode');
+        const d=document.body.classList.contains('dark-mode');
+        darkIcon.className=d?'fas fa-sun':'fas fa-moon';
+        localStorage.setItem('mosiqati-theme',d?'dark':'light');
+    });
+
+    // Language Switcher
+    const langToggle=document.getElementById('lang-toggle-btn');
+    const langDropdown=document.getElementById('lang-dropdown');
+    const langOptions=document.querySelectorAll('.lang-option');
+    langToggle.addEventListener('click',(e)=>{e.stopPropagation();langDropdown.classList.toggle('open');});
+    document.addEventListener('click',()=>langDropdown.classList.remove('open'));
+
+    function applyLang(lang){
+        const t=translations[lang];if(!t)return;
+        document.documentElement.setAttribute('lang',t.lang);
+        document.documentElement.setAttribute('dir',t.dir);
+        document.title=t.title;
+        ['nav-home','nav-shop','nav-gifts','nav-offers','nav-about','nav-contact'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=t[id];});
+        const logoSpan=document.querySelector('#main-logo span');if(logoSpan)logoSpan.textContent=t['logo-text'];
+        const subs=document.querySelectorAll('.section-subtitle');
+        const titles=document.querySelectorAll('.section-title');
+        const fTitles=document.querySelectorAll('.feature-title');
+        const fDescs=document.querySelectorAll('.feature-desc');
+        const badge=document.querySelector('.hero-badge');
+        const hTitle=document.querySelector('.hero-title');
+        const hSub=document.querySelector('.hero-subtitle');
+        const hShop=document.getElementById('hero-btn-shop');
+        const hAbout=document.getElementById('hero-btn-about');
+        if(badge)badge.textContent=t['hero-badge'];
+        if(hTitle)hTitle.innerHTML=t['hero-title'];
+        if(hSub)hSub.textContent=t['hero-subtitle'];
+        if(hShop)hShop.innerHTML=t['hero-shop'];
+        if(hAbout)hAbout.innerHTML=t['hero-about'];
+        if(subs[0])subs[0].textContent=t['feat-sub'];
+        if(titles[0])titles[0].textContent=t['feat-title'];
+        if(fTitles[0])fTitles[0].textContent=t['f1t'];
+        if(fTitles[1])fTitles[1].textContent=t['f2t'];
+        if(fTitles[2])fTitles[2].textContent=t['f3t'];
+        if(fDescs[0])fDescs[0].textContent=t['f1d'];
+        if(fDescs[1])fDescs[1].textContent=t['f2d'];
+        if(fDescs[2])fDescs[2].textContent=t['f3d'];
+        const pT=document.querySelector('.promo-text-side h3');
+        const pD=document.querySelector('.promo-text-side p');
+        const pB=document.querySelector('.promo-text-side .btn');
+        if(pT)pT.textContent=t['promo-t'];
+        if(pD)pD.textContent=t['promo-d'];
+        if(pB)pB.innerHTML=t['promo-btn'];
+        if(subs[1])subs[1].textContent=t['test-sub'];
+        if(titles[1])titles[1].textContent=t['test-title'];
+        if(subs[2])subs[2].textContent=t['wood-sub'];
+        if(titles[2])titles[2].innerHTML=t['wood-title'];
+        const wDesc=document.querySelector('.section-desc');
+        const wCtaP=document.querySelector('.wooden-cta p');
+        const wCtaB=document.querySelector('.wooden-cta .btn');
+        if(wDesc)wDesc.textContent=t['wood-desc'];
+        if(wCtaP)wCtaP.textContent=t['wood-cta-p'];
+        if(wCtaB)wCtaB.innerHTML=t['wood-cta-btn'];
+        const cb=document.getElementById('btn-checkout');
+        const ct=document.querySelector('.cart-title');
+        const ctl=document.querySelector('.cart-total-row span:first-child');
+        if(cb)cb.textContent=t['checkout'];
+        if(ct)ct.innerHTML='<i class="fas fa-shopping-cart"></i> '+t['cart-title'];
+        if(ctl)ctl.textContent=t['cart-total'];
+        langOptions.forEach(o=>o.classList.toggle('active',o.dataset.lang===lang));
+        localStorage.setItem('mosiqati-lang',lang);
+    }
+
+    langOptions.forEach(opt=>opt.addEventListener('click',()=>{applyLang(opt.dataset.lang);langDropdown.classList.remove('open');}));
+    const savedLang=localStorage.getItem('mosiqati-lang')||'ar';
+    if(savedLang!=='ar')applyLang(savedLang);
+    </script>
+
+</body>
+</html>
